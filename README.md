@@ -1,8 +1,6 @@
 # Uponor Smatrix
 
-Plancher chauffant Uponor
-
-_Intégration Uponor Smatrix pour Gladys Assistant._
+Local control of Uponor Smatrix underfloor heating (Smatrix Wave / Base controllers): room temperatures, humidity, target temperatures and heating state, over the controller's local HTTP interface. Also known as the Home Assistant « Uponor » integration.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

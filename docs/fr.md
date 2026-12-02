@@ -1,6 +1,6 @@
 # Uponor Smatrix
 
-Intégration Uponor Smatrix pour Gladys Assistant.
+Pilotez votre plancher chauffant Uponor Smatrix depuis Gladys Assistant, **en local** : températures des pièces, humidité, températures cibles et état du chauffage, sans compte ni cloud.
 
 ## Installation
 
@@ -10,11 +10,26 @@ Intégration Uponor Smatrix pour Gladys Assistant.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration** et saisissez l'**Adresse du contrôleur** : l'adresse IP (ou le nom d'hôte) de votre contrôleur Uponor Smatrix sur votre réseau local, sans `http://`. Donnez-lui une adresse IP fixe dans votre box pour qu'elle ne change jamais. Vous pouvez modifier l'intervalle de rafraîchissement (60 secondes minimum). Enregistrez, puis utilisez **Tester la connexion** : le nombre de thermostats trouvés s'affiche.
 
-## Utilisation
+## Appareils
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Ouvrez **Découverte** : un appareil apparaît par thermostat (par pièce), portant le nom de la pièce sur le contrôleur. Chacun a les fonctionnalités **Température**, **Humidité** (si le thermostat a la sonde), **Température cible** (modifiable depuis Gladys) et **Chauffage** (vanne ouverte).
+
+## Scènes et tableaux de bord
+
+**Déclencheurs**
+
+- **Chauffage démarré ou arrêté** : la vanne d'une pièce s'est ouverte ou fermée. Variables : `heating`, `temperature`, `setpoint`.
+- **Erreur de thermostat** : un thermostat signale un défaut (pile, sonde, radio, vanne...). Variables : `status`, `temperature`.
+
+**Actions**
+
+- **Régler le mode absent** : active ou désactive l'abaissement éco de toutes les pièces.
+- **Régler une température cible** : règle la température cible d'une pièce.
+- **Rafraîchir les thermostats** : lit le contrôleur immédiatement.
+
+**Widget** : _Vue du chauffage_ affiche en direct les températures des pièces, le mode, le mode absent, les thermostats en erreur, et un bouton pour basculer le mode absent.
 
 ## Aide
 

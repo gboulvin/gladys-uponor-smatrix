@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Uponor Smatrix integration, created from the Gladys JavaScript template.
+- Local access to the Uponor Smatrix controller (no cloud): one Gladys device per thermostat, with temperature, humidity, target temperature (writable) and heating state.
+- Scene triggers `heating_changed` and `thermostat_alarm`, scene actions `set_away_mode`, `set_target_temperature` and `refresh_thermostats`, and the `heating_overview` dashboard widget.
+- Configuration action "Test the connection"; manifest texts and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, scene entries and weather example of the template.
+
+### Changed
+
+- Checked the SDK `@gladysassistant/integration-sdk`: it is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-uponor-smatrix/commits/main
