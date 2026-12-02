@@ -3,177 +3,440 @@
   "type": "device",
   "name": "Uponor Smatrix",
   "description": {
-    "en": "Plancher chauffant Uponor",
-    "fr": "Intégration Uponor Smatrix pour Gladys Assistant.",
-    "de": "Uponor Smatrix-Integration für Gladys Assistant.",
-    "es": "Integración de Uponor Smatrix para Gladys Assistant."
+    "en": "Control Uponor Smatrix underfloor heating locally: room temperatures and setpoints",
+    "fr": "Pilotez votre plancher chauffant Uponor Smatrix en local : températures et consignes",
+    "de": "Uponor Smatrix Fußbodenheizung lokal steuern: Raumtemperaturen und Solltemperaturen",
+    "es": "Controle su suelo radiante Uponor Smatrix en local: temperaturas y consignas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-uponor-smatrix:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-uponor-smatrix/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the IP address or host name of your Uponor Smatrix controller (Smatrix Wave or Base with the R-208 / X-265 interface) on your home network. Nothing leaves your network: no account, no cloud.",
+        "fr": "Saisissez l'adresse IP ou le nom d'hôte de votre contrôleur Uponor Smatrix (Smatrix Wave ou Base avec l'interface R-208 / X-265) sur votre réseau local. Rien ne sort de chez vous : pas de compte, pas de cloud.",
+        "de": "Geben Sie die IP-Adresse oder den Hostnamen Ihres Uponor-Smatrix-Reglers (Smatrix Wave oder Base mit R-208 / X-265-Schnittstelle) in Ihrem Heimnetz ein. Nichts verlässt Ihr Netzwerk: kein Konto, keine Cloud.",
+        "es": "Introduzca la dirección IP o el nombre de host de su controlador Uponor Smatrix (Smatrix Wave o Base con la interfaz R-208 / X-265) en su red local. Nada sale de su red: sin cuenta, sin nube."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Controller address",
+        "fr": "Adresse du contrôleur",
+        "de": "Adresse des Reglers",
+        "es": "Dirección del controlador"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the Uponor controller, without http://.",
+        "fr": "Adresse IP ou nom d'hôte du contrôleur Uponor, sans http://.",
+        "de": "IP-Adresse oder Hostname des Uponor-Reglers, ohne http://.",
+        "es": "Dirección IP o nombre de host del controlador Uponor, sin http://."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the controller is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du contrôleur, en secondes (une minute minimum).",
+        "de": "Wie oft der Regler gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del controlador, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "heating_changed",
+      "label": {
+        "en": "Heating started or stopped",
+        "fr": "Chauffage démarré ou arrêté",
+        "de": "Heizung gestartet oder gestoppt",
+        "es": "Calefacción iniciada o detenida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The valve of a room opened (heating) or closed.",
+        "fr": "La vanne d'une pièce s'est ouverte (chauffe) ou fermée.",
+        "de": "Das Ventil eines Raums hat geöffnet (Heizen) oder geschlossen.",
+        "es": "La válvula de una habitación se abrió (calienta) o se cerró."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "heating",
+          "type": "boolean",
+          "label": {
+            "en": "Heating",
+            "fr": "Chauffe",
+            "de": "Heizt",
+            "es": "Calienta"
+          }
         },
         {
-          "key": "target",
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Room temperature",
+            "fr": "Température de la pièce",
+            "de": "Raumtemperatur",
+            "es": "Temperatura de la habitación"
+          }
+        },
+        {
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Target temperature",
+            "fr": "Température cible",
+            "de": "Solltemperatur",
+            "es": "Temperatura objetivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "thermostat_alarm",
+      "label": {
+        "en": "Thermostat error",
+        "fr": "Erreur de thermostat",
+        "de": "Thermostatfehler",
+        "es": "Error de termostato"
+      },
+      "description": {
+        "en": "A thermostat reports a fault (battery, sensor, radio, valve...).",
+        "fr": "Un thermostat signale un défaut (pile, sonde, radio, vanne...).",
+        "de": "Ein Thermostat meldet einen Fehler (Batterie, Sensor, Funk, Ventil ...).",
+        "es": "Un termostato indica un fallo (pila, sonda, radio, válvula...)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
+          "required": false
+        },
+        {
+          "key": "status",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Kind of error",
+            "fr": "Type d'erreur",
+            "de": "Fehlerart",
+            "es": "Tipo de error"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "battery",
+              "label": {
+                "en": "Battery",
+                "fr": "Pile",
+                "de": "Batterie",
+                "es": "Pila"
+              }
+            },
+            {
+              "value": "valve",
+              "label": {
+                "en": "Valve",
+                "fr": "Vanne",
+                "de": "Ventil",
+                "es": "Válvula"
+              }
+            },
+            {
+              "value": "general",
+              "label": {
+                "en": "System",
+                "fr": "Système",
+                "de": "System",
+                "es": "Sistema"
+              }
+            },
+            {
+              "value": "air_sensor",
+              "label": {
+                "en": "Air sensor",
+                "fr": "Sonde d'air",
+                "de": "Luftsensor",
+                "es": "Sonda de aire"
+              }
+            },
+            {
+              "value": "external_sensor",
+              "label": {
+                "en": "External sensor",
+                "fr": "Sonde externe",
+                "de": "Externer Sensor",
+                "es": "Sonda externa"
+              }
+            },
+            {
+              "value": "humidity_sensor",
+              "label": {
+                "en": "Humidity sensor",
+                "fr": "Sonde d'humidité",
+                "de": "Feuchtesensor",
+                "es": "Sonda de humedad"
+              }
+            },
+            {
+              "value": "rf",
+              "label": {
+                "en": "Radio",
+                "fr": "Radio",
+                "de": "Funk",
+                "es": "Radio"
+              }
+            },
+            {
+              "value": "tamper",
+              "label": {
+                "en": "Tamper",
+                "fr": "Sabotage",
+                "de": "Sabotage",
+                "es": "Manipulación"
+              }
+            },
+            {
+              "value": "api",
+              "label": {
+                "en": "Invalid reading",
+                "fr": "Lecture invalide",
+                "de": "Ungültiger Wert",
+                "es": "Lectura no válida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Kind of error",
+            "fr": "Type d'erreur",
+            "de": "Fehlerart",
+            "es": "Tipo de error"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Room temperature",
+            "fr": "Température de la pièce",
+            "de": "Raumtemperatur",
+            "es": "Temperatura de la habitación"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_away_mode",
+      "label": {
+        "en": "Set the away mode",
+        "fr": "Régler le mode absent",
+        "de": "Abwesenheitsmodus setzen",
+        "es": "Ajustar el modo ausente"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Turn the away mode (eco setback in every room) on or off.",
+        "fr": "Active ou désactive le mode absent (abaissement éco dans toutes les pièces).",
+        "de": "Schaltet den Abwesenheitsmodus (Eco-Absenkung in allen Räumen) an oder aus.",
+        "es": "Activa o desactiva el modo ausente (descenso eco en todas las habitaciones)."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": {
+            "en": "Away mode on",
+            "fr": "Mode absent activé",
+            "de": "Abwesenheit an",
+            "es": "Modo ausente activado"
+          },
+          "default": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": {
+            "en": "Away mode on",
+            "fr": "Mode absent activé",
+            "de": "Abwesenheit an",
+            "es": "Modo ausente activado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_target_temperature",
+      "label": {
+        "en": "Set a target temperature",
+        "fr": "Régler une température cible",
+        "de": "Solltemperatur setzen",
+        "es": "Ajustar una temperatura objetivo"
+      },
+      "description": {
+        "en": "Set the target temperature of one room.",
+        "fr": "Règle la température cible d'une pièce.",
+        "de": "Setzt die Solltemperatur eines Raums.",
+        "es": "Ajusta la temperatura objetivo de una habitación."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "min": 5,
+          "max": 35
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Applied temperature",
+            "fr": "Température appliquée",
+            "de": "Angewandte Temperatur",
+            "es": "Temperatura aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_thermostats",
+      "label": {
+        "en": "Refresh the thermostats",
+        "fr": "Rafraîchir les thermostats",
+        "de": "Thermostate aktualisieren",
+        "es": "Actualizar los termostatos"
+      },
+      "description": {
+        "en": "Read the controller now instead of waiting for the next refresh.",
+        "fr": "Lit le contrôleur maintenant plutôt que d’attendre le prochain rafraîchissement.",
+        "de": "Liest den Regler jetzt, statt auf die nächste Aktualisierung zu warten.",
+        "es": "Lee el controlador ahora en lugar de esperar a la próxima actualización."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "thermostats",
+          "type": "number",
+          "label": {
+            "en": "Thermostats found",
+            "fr": "Thermostats trouvés",
+            "de": "Gefundene Thermostate",
+            "es": "Termostatos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "heating_overview",
+      "label": {
+        "en": "Heating overview",
+        "fr": "Vue du chauffage",
+        "de": "Heizungsübersicht",
+        "es": "Resumen de calefacción"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Room temperatures, heating mode, away mode and thermostats in error.",
+        "fr": "Températures des pièces, mode de chauffage, mode absent et thermostats en erreur.",
+        "de": "Raumtemperaturen, Heizmodus, Abwesenheit und Thermostate mit Fehler.",
+        "es": "Temperaturas, modo de calefacción, modo ausente y termostatos con error."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 20
     }
   ]
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3d5c"/>
+      <stop offset="1" stop-color="#072a41"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- floor heating pipe loops -->
+  <g fill="none" stroke="#e8532b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 150 H680 a28 28 0 0 1 0 56 H120 a28 28 0 0 0 0 56 H680 a28 28 0 0 1 0 56 H120"/>
+  </g>
+  <g fill="none" stroke="#ffb199" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <path d="M150 118 q10 -22 0 -44 M210 118 q10 -22 0 -44 M270 118 q10 -22 0 -44"/>
+  </g>
+  <!-- thermostat -->
+  <g transform="translate(600 300)">
+    <rect width="110" height="110" rx="18" fill="#f4f7f9"/>
+    <circle cx="55" cy="55" r="34" fill="#0b3d5c"/>
+    <text x="55" y="64" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">21°</text>
+  </g>
+  <text x="80" y="420" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">Uponor</text>
+  <text x="80" y="490" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="400" fill="#ffb199">Smatrix</text>
+</svg>
