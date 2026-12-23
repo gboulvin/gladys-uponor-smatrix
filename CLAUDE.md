@@ -31,7 +31,8 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
+index.js                          SDK bootstrap only: new GladysIntegration(), registerHandlers, connect()
+src/app.js                        SDK wiring: every handler, registered before connect()
 src/devices/index.js              registry of the device blueprints + dispatch helpers
 src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
