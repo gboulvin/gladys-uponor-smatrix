@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- An error of Gladys right after the connection (restart, too many requests) no longer stops the integration, and a refused configuration read no longer forgets the controller address.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
